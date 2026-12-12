@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Madhav B. Sheshwani | AI/ML Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="hud">
+  <div class="badge px"><div class="face"><img src="assets/face.webp" alt=""></div><div><b>PLAYER 001</b><div class="xp"><span id="lv">Lv. 1</span><div class="bar"><i id="xpb"></i></div></div></div></div>
+  <div class="pills"><button class="pill px" id="set"><span>Settings</span><span aria-hidden="true"> ⚙</span></button><button class="pill px" id="mus" aria-pressed="false">♪ Music: OFF</button></div>
+</div>
+
+<header id="title" class="col">
+  <div class="scenery" aria-hidden="true">
+    <img class="sky" data-p=".25" src="assets/sky.webp" alt="">
+    <img class="sky skyn" data-p=".25" src="assets/skyn.webp" alt="">
+    <img class="cl" style="--t:8%;--w:150px;--d:140s;--dl:-30s" src="assets/cl1.webp" alt="">
+    <img class="cl" style="--t:21%;--w:110px;--d:180s;--dl:-120s" src="assets/cl3.webp" alt="">
+    <img class="cl" style="--t:13%;--w:170px;--d:220s;--dl:-80s" src="assets/cl2.webp" alt="">
+    <img class="mtn" data-p=".12" src="assets/mountains.webp" alt="">
+    <img class="city" data-p=".08" src="assets/city.webp" alt="">
+    <div class="dream">DREAM BIG</div>
+    <img class="tree" data-p=".04" src="assets/tree.webp" alt="">
+    <div class="ground"></div>
+    <img class="train" src="assets/train.webp" alt="">
+  </div>
+  <h1>MADHAV B. SHESHWANI</h1>
+  <div class="role">AI/ML ENGINEER</div>
+  <p class="tag">Explore • Learn • Build • Evolve</p>
+  <nav class="menu" aria-label="Main menu">
+    <button class="plank play" data-go="about">▶ PLAY</button>
+    <button class="plank" data-go="about"><i>☺</i>ABOUT</button>
+    <button class="plank" data-go="skills"><i>✦</i>SKILLS</button>
+    <button class="plank" data-go="projects"><i>&lt;/&gt;</i>PROJECTS</button>
+    <button class="plank" data-go="achievements"><i>★</i>ACHIEVEMENTS</button>
+    <button class="plank" data-go="contact"><i>✉</i>CONTACT</button>
+  </nav>
+  <div class="cap">A journey into the world of AI &amp; machine learning…</div>
+</header>
+
+<section id="about" class="screen">
+  <h2 class="banner">PLAYER PROFILE</h2>
+  <div class="grid">
+    <div class="avatar"><img src="assets/avatar.webp" alt="Pixel avatar of Madhav"></div>
+    <div class="panel px">
+      <h2>Hello, I’m <em>Madhav!</em></h2>
+      <p style="margin:0">Aspiring AI/ML engineer passionate about building intelligent systems and solving real-world problems.</p>
+      <ul class="facts"><li><b>🎓</b>B.Tech, AI &amp; ML</li><li><b>📍</b>Jamshedpur, India</li><li><b>❤</b>Tech • Code • Innovation</li></ul>
+    </div>
+    <div class="panel px" id="skills">
+      <h2>Skills inventory</h2>
+      <div class="skills">
+        <div class="tile"><img src="assets/python.webp" alt="">Python</div>
+        <div class="tile"><span style="background:#5c6bc0">C</span>C</div>
+        <div class="tile"><span style="background:#00599c">C++</span>C++</div>
+        <div class="tile"><span style="background:#e76f00">JAVA</span>Java</div>
+        <div class="tile"><span style="background:#e44d26">HTML</span>HTML</div>
+        <div class="tile"><span style="background:#264de4">CSS</span>CSS</div>
+      </div>
+    </div>
+  </div>
+  <button class="hint px" data-go="projects">Scroll to explore more… ↓</button>
+</section>
+
+<section id="projects" class="screen">
+  <div class="score px" id="score">0 / 3 ★</div>
+  <h2 class="banner">MY PROJECTS</h2>
+  <div class="cards">
+    <article class="card"><h3>★ MISSION 01 ★</h3>
+      <div class="slot contain"><img src="assets/m1.webp" alt=""></div>
+      <h4>Animal Image Classification</h4><p>CNN • Computer Vision</p><button class="btn" data-m="0">▶ VIEW DETAILS</button></article>
+    <article class="card"><h3>★ MISSION 02 ★</h3>
+      <div class="slot contain"><img src="assets/m2.webp" alt=""></div>
+      <h4>QR Attendance System</h4><p>Web Development</p><button class="btn" data-m="1">▶ VIEW DETAILS</button></article>
+    <article class="card"><h3>★ MISSION 03 ★</h3>
+      <div class="slot contain"><img src="assets/m3.webp" alt=""></div>
+      <h4>AI-Native CRM</h4><p>Full-stack project</p><button class="btn" data-m="2">▶ VIEW DETAILS</button></article>
+  </div>
+  <p class="hint px">Open every mission to unlock achievements.</p>
+</section>
+
+<section id="achievements" class="screen dark">
+  <h2 class="banner">ACHIEVEMENTS</h2>
+  <div class="ach" id="ach"></div>
+</section>
+
+<section id="contact" class="screen dark" style="padding-top:20px">
+  <h2 class="banner">CONTACT</h2>
+  <p class="note" style="margin:0 auto 20px">Ready to team up on the next mission? Send a message.</p>
+  <div class="links" id="links"></div>
+  <p class="note" style="font-size:14px">Madhav B. Sheshwani • Jamshedpur, India</p>
+</section>
+
+<dialog id="dlg"></dialog>
+<dialog id="setd"><h3>Settings</h3>
+  <label><input type="checkbox" id="sfx" checked> Sound effects</label>
+  <label><input type="checkbox" id="night"> Night mode</label>
+  <button class="btn" id="setx">Close</button></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
