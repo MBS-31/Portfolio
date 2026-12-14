@@ -123,3 +123,6 @@ dialog .dis{opacity:.6;margin-left:8px}
 .plank.play{font-size:28px}
 .links .plank{min-width:0;width:100%}
 }
+dialog select{background:#243a66;color:#fff;border:3px solid var(--edge);font:inherit;padding:4px 8px}
+dialog input[type=range]{accent-color:var(--gold)}
+dialog label select,dialog label input[type=range]{margin-left:auto}

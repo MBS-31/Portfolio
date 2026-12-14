@@ -64,13 +64,37 @@ $('#sfx').onchange=e=>sfx=e.target.checked;
 $('#night').onchange=e=>document.documentElement.dataset.theme=e.target.checked?'dark':'light';
 
 // audio
-let ac,mi=null,ni=0;
+let ac,mi=null;
 const AC=()=>ac||(ac=new (window.AudioContext||window.webkitAudioContext)());
-function tone(f,d,v){try{const c=AC(),o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.value=f;g.gain.value=v;
+function tone(f,d,v,w='square'){try{const c=AC(),o=c.createOscillator(),g=c.createGain();o.type=w;o.frequency.value=f;g.gain.value=v;
  g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}}
 function blip(f,d=.07){if(sfx)tone(f,d,.05)}
-const NOTES=[262,330,392,523,392,330,294,370,440,587,440,370];
-$('#mus').onclick=()=>{const b=$('#mus'),on=mi===null;
- if(on){mi=setInterval(()=>tone(NOTES[ni++%NOTES.length],.22,.025),260);award('snd')}else{clearInterval(mi);mi=null}
- b.setAttribute('aria-pressed',on);b.textContent='♪ Music: '+(on?'ON':'OFF')};
+
+// ---- Music tracks: edit or add your own here ----
+// s = melody as MIDI note numbers (0 = rest), ms = time per note, w = wave type, g = loudness
+const F=n=>440*Math.pow(2,(n-69)/12);
+const TRACKS=[
+ {n:'Adventure',w:'square',ms:240,g:1,s:[60,64,67,72,67,64,62,66,69,74,69,66,60,64,67,72,71,67,62,67,65,69,72,69]},
+ {n:'Chill night',w:'triangle',ms:400,g:1.6,s:[57,0,60,0,64,0,69,0,67,0,64,0,55,0,59,0,62,0,67,0,65,0,62,0]},
+ {n:'Boss fight',w:'sawtooth',ms:150,g:.5,s:[45,45,57,45,45,56,45,45,55,45,45,53,45,45,57,45,44,44,56,44,44,55,44,44]},
+ {n:'Arcade',w:'square',ms:130,g:.8,s:[72,76,79,76,72,79,84,79,74,77,81,77,74,81,86,81,71,74,79,74,71,79,83,79]},
+ {n:'Sunrise',w:'triangle',ms:320,g:1.4,s:[60,0,64,67,0,72,71,0,67,64,0,60,62,0,65,69,0,74,72,0,69,65,0,62]},
+ {n:'Night train',w:'square',ms:280,g:.9,s:[57,57,0,64,57,57,0,62,55,55,0,62,55,55,0,60,53,53,0,60,52,52,0,59]},
+ {n:'Victory',w:'square',ms:170,g:1,s:[60,60,60,64,67,0,72,0,71,0,67,0,69,72,76,0,74,0,72,0,67,0,64,60]},
+ {n:'Space',w:'sine',ms:500,g:2,s:[48,0,55,0,60,0,67,0,64,0,59,0,52,0,57,0,64,0,69,0,66,0,62,0]},
+ {n:'Lo-fi',w:'triangle',ms:360,g:1.6,s:[62,65,69,72,0,69,65,0,60,64,67,71,0,67,64,0,58,62,65,69,0,65,62,0]}
+];
+let tk=0,vol=.5,step=0;
+try{const sv=JSON.parse(localStorage.getItem('mbs')||'{}');if(sv.tk>=0&&sv.tk<TRACKS.length)tk=sv.tk;if(sv.vol>=0&&sv.vol<=1)vol=sv.vol}catch(e){}
+const save=()=>{try{localStorage.setItem('mbs',JSON.stringify({tk,vol}))}catch(e){}};
+$('#trk').innerHTML=TRACKS.map((t,i)=>`<option value="${i}">${t.n}</option>`).join('');
+$('#trk').value=tk;$('#vol').value=vol*100;
+function playStep(){const t=TRACKS[tk],n=t.s[step%t.s.length],g=.05*vol*t.g;
+ if(n){tone(F(n),t.ms/1000*1.4,g,t.w);if(step%4===0)tone(F(n-12),t.ms/1000*3,g*.8,'triangle')}step++}
+function setMusic(on){clearInterval(mi);mi=null;
+ if(on){step=0;mi=setInterval(playStep,TRACKS[tk].ms);award('snd')}
+ const b=$('#mus');b.setAttribute('aria-pressed',on);b.textContent='♪ Music: '+(on?'ON':'OFF')}
+$('#mus').onclick=()=>setMusic(mi===null);
+$('#trk').onchange=e=>{tk=+e.target.value;save();setMusic(true)};
+$('#vol').oninput=e=>{vol=e.target.value/100;save()};
 if(!calm){const L=$$('[data-p]');addEventListener('scroll',()=>{const y=scrollY;if(y>innerHeight*1.5)return;L.forEach(e=>e.style.transform='translate3d(0,'+(y*e.dataset.p)+'px,0)')},{passive:true})}
